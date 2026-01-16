@@ -30,6 +30,79 @@ List of techniques and learning principles you'll be using to create this projec
 7. Always show any equations in LaTeX format. When creating the lesson plan, think of what equations are needed to explain the content and how to present them using the learning techniques.
 8. When displaying any equations, always color code individual elements with notations on what each element represents and provide examples whenever possible. After the equation is provided, list 3 examples of how to use the equation. 
 
+## Tech Stack
+
+### Core
+- **React 19** - UI framework
+- **TypeScript 5.9** - Type safety
+- **Vite 7** - Build tool and dev server
+- **React Router 7** - Client-side routing
+
+### UI & Rendering
+- **KaTeX** - LaTeX math equation rendering
+- **react-syntax-highlighter** - Code syntax highlighting
+
+### State Management
+- **Zustand** - Lightweight state management for progress tracking
+
+### Testing
+- **Playwright** - End-to-end testing
+
+### Development
+- **ESLint** - Code linting
+- Location: All app code is in `/app` directory
+
+## Project Structure
+
+```
+app/
+├── src/
+│   ├── components/     # Reusable UI components
+│   │   ├── Math.tsx    # KaTeX equation rendering
+│   │   ├── Code.tsx    # Syntax-highlighted code blocks
+│   │   ├── Layout.tsx  # App shell with navigation
+│   │   └── Home.tsx    # Landing page
+│   ├── modules/        # Learning module pages
+│   ├── store/          # Zustand state (progress.ts)
+│   ├── App.tsx         # Router configuration
+│   └── main.tsx        # Entry point
+├── tests/              # Playwright test files
+└── package.json
+```
+
+## Best Practices
+
+### Math Equations
+- Use `<Eq>` for display equations, `<M>` for inline math
+- Use `<EquationWithLegend>` for equations with color-coded notation
+- Available color macros: `\blue{}`, `\green{}`, `\orange{}`, `\purple{}`, `\red{}`, `\cyan{}`, `\mgt{}` (magenta), `\lime{}`, `\gray{}`
+- Or use `\textcolor{#hexcode}{content}` for custom colors
+- Import `EQUATION_COLORS` constant for consistent colors in legends
+
+### Components
+- Export all components from `components/index.ts`
+- Keep components focused and single-purpose
+- Use TypeScript interfaces for props
+
+### State
+- Use Zustand store for cross-component state
+- Progress is persisted to localStorage automatically
+
+### Testing
+- Run tests: `npm test` (from /app directory)
+- Tests use Playwright with Chromium
+- Test files go in `app/tests/*.spec.ts`
+- Always test new interactive features
+
+### Commands
+```bash
+cd app
+npm run dev      # Start dev server (localhost:5173)
+npm run build    # Type-check and build for production
+npm test         # Run Playwright tests
+npm run lint     # Run ESLint
+```
+
 ## Notes
 
 Start working on the project when the user gives you the go-ahead via 'GO!' command.
