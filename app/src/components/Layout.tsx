@@ -1,3 +1,4 @@
+import { useState, useEffect } from 'react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import { useProgressStore } from '../store/progress';
 
@@ -16,26 +17,53 @@ export function Layout() {
   const location = useLocation();
   const { modules: moduleProgress, getCompletionPercentage } = useProgressStore();
   const completion = getCompletionPercentage();
+  const [navOpen, setNavOpen] = useState(false);
+
+  // Close nav when route changes
+  useEffect(() => {
+    setNavOpen(false);
+  }, [location.pathname]);
+
+  // Close nav on escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setNavOpen(false);
+    };
+    document.addEventListener('keydown', handleEscape);
+    return () => document.removeEventListener('keydown', handleEscape);
+  }, []);
 
   return (
     <div className="app-layout">
       <header className="app-header">
+        <button
+          className="mobile-menu-btn"
+          onClick={() => setNavOpen(!navOpen)}
+          aria-label={navOpen ? 'Close menu' : 'Open menu'}
+          aria-expanded={navOpen}
+        >
+          {navOpen ? '\u2715' : '\u2630'}
+        </button>
         <Link to="/" className="logo">
           <h1>RNN Regularization</h1>
           <span className="subtitle">Learning Dropout for LSTMs</span>
         </Link>
-        <div className="progress-indicator">
-          <div className="progress-bar">
+        <div className="header-progress">
+          <div className="progress">
             <div
-              className="progress-fill"
+              className="progress-bar"
               style={{ width: `${completion}%` }}
+              role="progressbar"
+              aria-valuenow={completion}
+              aria-valuemin={0}
+              aria-valuemax={100}
             />
           </div>
           <span className="progress-text">{completion}% Complete</span>
         </div>
       </header>
 
-      <nav className="app-nav">
+      <nav className={`app-nav ${navOpen ? 'open' : ''}`} aria-label="Module navigation">
         <ul className="module-list">
           {modules.map((module) => {
             const isActive = location.pathname === `/module/${module.id}`;
@@ -46,23 +74,31 @@ export function Layout() {
                 <Link
                   to={`/module/${module.id}`}
                   className={`module-link ${isActive ? 'active' : ''} ${isComplete ? 'complete' : ''}`}
+                  aria-current={isActive ? 'page' : undefined}
                 >
                   <span className="module-number">{module.id}</span>
                   <span className="module-title">{module.short}</span>
-                  {isComplete && <span className="check-mark">&#10003;</span>}
+                  {isComplete && <span className="check-mark" aria-label="Completed">&#10003;</span>}
                 </Link>
               </li>
             );
           })}
         </ul>
       </nav>
+      {navOpen && (
+        <div
+          className="app-nav-overlay"
+          onClick={() => setNavOpen(false)}
+          aria-hidden="true"
+        />
+      )}
 
       <main className="app-main">
         <Outlet />
       </main>
 
       <footer className="app-footer">
-        <p>Based on "Recurrent Neural Network Regularization" by Zaremba, Sutskever & Vinyals (2014)</p>
+        <p>Based on "Recurrent Neural Network Regularization" by Zaremba, Sutskever &amp; Vinyals (2014)</p>
       </footer>
     </div>
   );

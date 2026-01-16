@@ -1,0 +1,704 @@
+/* ==========================================
+   UI Components
+   ==========================================
+   Reusable component styles for the learning app.
+   ========================================== */
+
+/* ===================
+   Cards
+   =================== */
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.card:hover {
+  border-color: var(--accent);
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-lg);
+}
+
+.card-header {
+  margin-bottom: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.card-title {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+}
+
+.card-subtitle {
+  margin: var(--space-2) 0 0;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* Card variants */
+.card-success {
+  border-color: var(--success);
+  background: var(--success-muted);
+}
+
+.card-warning {
+  border-color: var(--warning);
+  background: var(--warning-muted);
+}
+
+.card-error {
+  border-color: var(--error);
+  background: var(--error-muted);
+}
+
+/* ===================
+   Alerts / Callouts
+   =================== */
+.alert {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  margin: var(--space-4) 0;
+}
+
+.alert-icon {
+  flex-shrink: 0;
+  font-size: var(--text-xl);
+}
+
+.alert-content {
+  flex: 1;
+}
+
+.alert-title {
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--space-1);
+}
+
+.alert-text {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+/* Alert variants */
+.alert-info {
+  background: var(--info-muted);
+  border-left: 4px solid var(--info);
+}
+
+.alert-info .alert-icon,
+.alert-info .alert-title {
+  color: var(--info);
+}
+
+.alert-success {
+  background: var(--success-muted);
+  border-left: 4px solid var(--success);
+}
+
+.alert-success .alert-icon,
+.alert-success .alert-title {
+  color: var(--success);
+}
+
+.alert-warning {
+  background: var(--warning-muted);
+  border-left: 4px solid var(--warning);
+}
+
+.alert-warning .alert-icon,
+.alert-warning .alert-title {
+  color: var(--warning);
+}
+
+.alert-error {
+  background: var(--error-muted);
+  border-left: 4px solid var(--error);
+}
+
+.alert-error .alert-icon,
+.alert-error .alert-title {
+  color: var(--error);
+}
+
+/* ===================
+   Tip / Note / Warning Boxes
+   =================== */
+.callout {
+  padding: var(--space-4) var(--space-5);
+  border-radius: var(--radius-lg);
+  margin: var(--space-6) 0;
+}
+
+.callout-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: var(--font-semibold);
+  margin-bottom: var(--space-2);
+}
+
+.callout-content p:last-child {
+  margin-bottom: 0;
+}
+
+.callout-tip {
+  background: linear-gradient(135deg, var(--success-muted) 0%, rgba(34, 197, 94, 0.05) 100%);
+  border: 1px solid var(--success);
+}
+
+.callout-tip .callout-header {
+  color: var(--success);
+}
+
+.callout-note {
+  background: linear-gradient(135deg, var(--info-muted) 0%, rgba(6, 182, 212, 0.05) 100%);
+  border: 1px solid var(--info);
+}
+
+.callout-note .callout-header {
+  color: var(--info);
+}
+
+.callout-warning {
+  background: linear-gradient(135deg, var(--warning-muted) 0%, rgba(234, 179, 8, 0.05) 100%);
+  border: 1px solid var(--warning);
+}
+
+.callout-warning .callout-header {
+  color: var(--warning);
+}
+
+.callout-important {
+  background: linear-gradient(135deg, var(--error-muted) 0%, rgba(239, 68, 68, 0.05) 100%);
+  border: 1px solid var(--error);
+}
+
+.callout-important .callout-header {
+  color: var(--error);
+}
+
+/* ===================
+   Buttons
+   =================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-5);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: var(--font-semibold);
+  line-height: var(--leading-none);
+  border: none;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Button sizes */
+.btn-sm {
+  padding: var(--space-2) var(--space-3);
+  font-size: var(--text-xs);
+}
+
+.btn-lg {
+  padding: var(--space-4) var(--space-6);
+  font-size: var(--text-base);
+}
+
+/* Button variants */
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.btn-secondary {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: var(--bg-elevated);
+}
+
+.btn-outline {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+.btn-outline:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-secondary);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.btn-success {
+  background: var(--success);
+  color: white;
+}
+
+.btn-success:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.btn-danger {
+  background: var(--error);
+  color: white;
+}
+
+.btn-danger:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+/* ===================
+   Progress Indicators
+   =================== */
+.progress {
+  width: 100%;
+  height: 8px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--eq-cyan));
+  border-radius: var(--radius-full);
+  transition: width var(--transition-slow);
+}
+
+.progress-sm {
+  height: 4px;
+}
+
+.progress-lg {
+  height: 12px;
+}
+
+/* Progress with label */
+.progress-labeled {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.progress-label {
+  font-size: var(--text-sm);
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* ===================
+   Badges
+   =================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-2);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.badge-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.badge-success {
+  background: var(--success);
+  color: white;
+}
+
+.badge-warning {
+  background: var(--warning);
+  color: var(--bg-primary);
+}
+
+.badge-error {
+  background: var(--error);
+  color: white;
+}
+
+.badge-outline {
+  background: transparent;
+  border: 1px solid currentColor;
+}
+
+/* ===================
+   Tags (Learning Techniques)
+   =================== */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  border-radius: var(--radius-full);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+}
+
+.tag-curiosity {
+  background: rgba(249, 115, 22, 0.2);
+  color: var(--eq-orange);
+}
+
+.tag-narrative {
+  background: rgba(168, 85, 247, 0.2);
+  color: var(--eq-purple);
+}
+
+.tag-goals {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--eq-green);
+}
+
+.tag-self-reg {
+  background: rgba(59, 130, 246, 0.2);
+  color: var(--eq-blue);
+}
+
+.tag-scaffolding {
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--eq-cyan);
+}
+
+.tag-cognitive {
+  background: rgba(236, 72, 153, 0.2);
+  color: var(--eq-magenta);
+}
+
+.tag-active {
+  background: rgba(132, 204, 22, 0.2);
+  color: var(--eq-lime);
+}
+
+.tag-feedback {
+  background: rgba(234, 179, 8, 0.2);
+  color: var(--eq-yellow);
+}
+
+.tag-multimodal {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--eq-red);
+}
+
+/* ===================
+   Quiz/Exercise Components
+   =================== */
+.quiz-container {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  margin: var(--space-6) 0;
+}
+
+.quiz-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.quiz-icon {
+  font-size: var(--text-2xl);
+}
+
+.quiz-title {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  margin: 0;
+}
+
+.quiz-question {
+  font-size: var(--text-base);
+  margin-bottom: var(--space-4);
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.quiz-option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tertiary);
+  border: 2px solid transparent;
+  border-radius: var(--radius-lg);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.quiz-option:hover {
+  border-color: var(--accent-muted);
+}
+
+.quiz-option.selected {
+  border-color: var(--accent);
+  background: var(--accent-muted);
+}
+
+.quiz-option.correct {
+  border-color: var(--success);
+  background: var(--success-muted);
+}
+
+.quiz-option.incorrect {
+  border-color: var(--error);
+  background: var(--error-muted);
+}
+
+.quiz-option-marker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--text-secondary);
+  border-radius: var(--radius-full);
+  font-size: var(--text-xs);
+  font-weight: var(--font-semibold);
+  flex-shrink: 0;
+}
+
+.quiz-option.selected .quiz-option-marker {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: white;
+}
+
+.quiz-feedback {
+  margin-top: var(--space-4);
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+}
+
+.quiz-feedback-correct {
+  background: var(--success-muted);
+  border: 1px solid var(--success);
+  color: var(--success);
+}
+
+.quiz-feedback-incorrect {
+  background: var(--error-muted);
+  border: 1px solid var(--error);
+  color: var(--error);
+}
+
+.quiz-actions {
+  display: flex;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+/* ===================
+   Interactive Code Exercise
+   =================== */
+.code-exercise {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  margin: var(--space-6) 0;
+}
+
+.code-exercise-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-tertiary);
+  border-bottom: 1px solid var(--border-color);
+}
+
+.code-exercise-title {
+  font-weight: var(--font-semibold);
+  font-size: var(--text-sm);
+}
+
+.code-exercise-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+/* ===================
+   Tooltip
+   =================== */
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip-content {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-2) var(--space-3);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: var(--text-sm);
+  border-radius: var(--radius-md);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all var(--transition-fast);
+  z-index: var(--z-tooltip);
+  margin-bottom: var(--space-2);
+}
+
+.tooltip-content::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 6px solid transparent;
+  border-top-color: var(--bg-elevated);
+}
+
+.tooltip:hover .tooltip-content {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===================
+   Skeleton Loading
+   =================== */
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-tertiary) 25%,
+    var(--bg-elevated) 50%,
+    var(--bg-tertiary) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.5s infinite;
+  border-radius: var(--radius-md);
+}
+
+@keyframes skeleton-loading {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+.skeleton-text {
+  height: 1em;
+  margin-bottom: var(--space-2);
+}
+
+.skeleton-text:last-child {
+  width: 80%;
+}
+
+.skeleton-heading {
+  height: 1.5em;
+  width: 60%;
+  margin-bottom: var(--space-3);
+}
+
+.skeleton-box {
+  height: 200px;
+}
+
+/* ===================
+   Divider
+   =================== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: var(--space-6) 0;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border-color);
+}
+
+.divider-text {
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+/* ===================
+   Avatar
+   =================== */
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--accent);
+  color: white;
+  font-weight: var(--font-semibold);
+}
+
+.avatar-sm { width: 32px; height: 32px; font-size: var(--text-sm); }
+.avatar-lg { width: 56px; height: 56px; font-size: var(--text-lg); }
+
+/* ===================
+   Number Badge (for steps)
+   =================== */
+.step-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  color: white;
+  border-radius: var(--radius-full);
+  font-weight: var(--font-bold);
+  flex-shrink: 0;
+}
+
+.step-number-outline {
+  background: transparent;
+  border: 2px solid var(--accent);
+  color: var(--accent);
+}

@@ -601,29 +601,7 @@ body {
   }
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .app-layout {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      "header"
-      "main"
-      "footer";
-  }
-
-  .app-nav {
-    display: none;
-  }
-
-  .app-header {
-    flex-direction: column;
-    gap: 1rem;
-  }
-
-  .hero h1 {
-    font-size: 1.75rem;
-  }
-}
+/* Responsive styles moved to styles/layout.css */
 
 /* ==========================================
    Module 1 Specific Styles
