@@ -88,6 +88,30 @@ app/
 - Use Zustand store for cross-component state
 - Progress is persisted to localStorage automatically
 
+### Git Workflow (Trunk-Based Development)
+
+Each beads ticket gets its own branch and merges to `master` when complete.
+
+#### Branch naming:
+```
+feature/<ticket-id>-<short-description>
+```
+Example: `feature/rnn_reg-27-latex-math-rendering`
+
+#### Workflow for each ticket:
+1. **Create branch**: `git checkout -b feature/<ticket-id>-<description>`
+2. **Claim ticket**: Update beads status to `in_progress`
+3. **Implement**: Make commits on the feature branch
+4. **Test & verify**: Run tests + Playwright MCP verification
+5. **Close ticket**: Update beads status to `closed`
+6. **Merge to master**: `git checkout master && git merge feature/<ticket-id>-...`
+7. **Clean up**: `git branch -d feature/<ticket-id>-...`
+
+#### Commit conventions:
+- Use descriptive commit messages explaining "why" not just "what"
+- Reference ticket ID in commits when relevant (e.g., "Closes rnn_reg-27")
+- Always include co-author line for AI commits
+
 ### Testing (REQUIRED)
 
 **Every new feature MUST have Playwright tests.** This is not optional.
