@@ -37,8 +37,17 @@ test.describe('Home Page', () => {
     await page.goto('/');
 
     // KaTeX renders math into spans with class 'katex'
-    const katexElement = page.locator('.hero-equation .katex');
+    // The equation is now in an equation-block with legend
+    const katexElement = page.locator('.hero .equation-block .katex').first();
     await expect(katexElement).toBeVisible();
+
+    // Check the legend is also rendered with color-coded symbols
+    const legend = page.locator('.hero .equation-legend');
+    await expect(legend).toBeVisible();
+
+    // Verify legend items exist
+    const legendItems = page.locator('.hero .legend-item');
+    await expect(legendItems).toHaveCount(3);
   });
 
   test('should display progress indicator at 0%', async ({ page }) => {

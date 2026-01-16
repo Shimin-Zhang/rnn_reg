@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useProgressStore } from '../store/progress';
-import { Eq } from './Math';
+import { EquationWithLegend, EQUATION_COLORS } from './Math';
 
 export function Home() {
   const { modules, getCompletionPercentage } = useProgressStore();
@@ -15,11 +15,15 @@ export function Home() {
           based on the influential 2014 paper by Zaremba, Sutskever & Vinyals.
         </p>
 
-        <div className="hero-equation">
-          <Eq>
-            {`h_t = \\color{cyan}{o_t} \\odot \\tanh(\\color{magenta}{c_t})`}
-          </Eq>
-        </div>
+        <EquationWithLegend
+          legend={[
+            { symbol: 'h_t', color: EQUATION_COLORS.orange, description: 'Hidden state output' },
+            { symbol: 'o_t', color: EQUATION_COLORS.cyan, description: 'Output gate' },
+            { symbol: 'c_t', color: EQUATION_COLORS.purple, description: 'Cell state' },
+          ]}
+        >
+          {`\\textcolor{#f97316}{h_t} = \\textcolor{#06b6d4}{o_t} \\odot \\tanh(\\textcolor{#a855f7}{c_t})`}
+        </EquationWithLegend>
 
         <Link to="/module/1" className="cta-button">
           {completion > 0 ? 'Continue Learning' : 'Start Learning'}
