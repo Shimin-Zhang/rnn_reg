@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { useProgressStore } from '../store/progress';
 import { EquationWithLegend, EQUATION_COLORS } from './Math';
+import { Code } from './Code';
 
 export function Home() {
   const { modules, getCompletionPercentage } = useProgressStore();
@@ -50,6 +51,26 @@ export function Home() {
             <p>Implement regularized LSTMs for language modeling, translation, and more.</p>
           </div>
         </div>
+      </section>
+
+      <section className="code-preview">
+        <h2>Interactive Code Examples</h2>
+        <p>Learn by doing with syntax-highlighted code examples you can copy and run:</p>
+        <Code language="python" title="LSTM with Dropout (PyTorch)">
+{`import torch.nn as nn
+
+class RegularizedLSTM(nn.Module):
+    def __init__(self, input_size, hidden_size, dropout=0.5):
+        super().__init__()
+        self.lstm = nn.LSTM(input_size, hidden_size,
+                           dropout=dropout, batch_first=True)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x):
+        # Dropout applied to non-recurrent connections
+        output, (h_n, c_n) = self.lstm(x)
+        return self.dropout(output)`}
+        </Code>
       </section>
 
       <section className="modules-overview">
