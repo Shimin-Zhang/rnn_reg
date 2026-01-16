@@ -88,11 +88,36 @@ app/
 - Use Zustand store for cross-component state
 - Progress is persisted to localStorage automatically
 
-### Testing
-- Run tests: `npm test` (from /app directory)
-- Tests use Playwright with Chromium
-- Test files go in `app/tests/*.spec.ts`
-- Always test new interactive features
+### Testing (REQUIRED)
+
+**Every new feature MUST have Playwright tests.** This is not optional.
+
+#### Workflow for completing a feature:
+1. Implement the feature
+2. Write Playwright tests covering the new functionality
+3. Run `npm test` to ensure all tests pass
+4. **Verify visually using Playwright MCP** before marking complete:
+   - Start dev server: `npm run dev`
+   - Use `browser_navigate` to open `http://localhost:5173`
+   - Use `browser_snapshot` to inspect the DOM
+   - Use `browser_click`, `browser_hover`, etc. to test interactions
+   - Use `browser_take_screenshot` to capture visual state
+   - Use `browser_resize` to test responsive behavior
+5. Only after visual verification passes, close the beads ticket
+
+#### Test file conventions:
+- Location: `app/tests/*.spec.ts`
+- Naming: `<feature>.spec.ts` (e.g., `math.spec.ts`, `navigation.spec.ts`)
+- Use descriptive test names that explain expected behavior
+- Group related tests with `test.describe()`
+
+#### Running tests:
+```bash
+cd app
+npm test              # Run all tests
+npm test -- tests/math.spec.ts  # Run specific test file
+npm run test:ui       # Run with Playwright UI
+```
 
 ### Commands
 ```bash
