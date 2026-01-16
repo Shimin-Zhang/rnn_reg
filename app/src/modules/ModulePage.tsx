@@ -1,6 +1,7 @@
 import { useParams, Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useProgressStore } from '../store/progress';
+import { Module1 } from './Module1';
 
 const moduleInfo = [
   {
@@ -68,6 +69,11 @@ export function ModulePage() {
 
   if (!module) {
     return <div className="module-page">Module not found</div>;
+  }
+
+  // Render specific module content if available
+  if (moduleId === 1) {
+    return <Module1 />;
   }
 
   return (
