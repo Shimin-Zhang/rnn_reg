@@ -1256,3 +1256,415 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+/* ==========================================
+   Module 3 Specific Styles
+   ========================================== */
+
+/* Additional Technique Tag */
+.tag.metacognition {
+  background: rgba(6, 182, 212, 0.2);
+  color: var(--color-cyan);
+}
+
+/* Warning variant for key-insight */
+.key-insight.warning {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(249, 115, 22, 0.1) 100%);
+  border-color: var(--color-red);
+}
+
+.key-insight.warning h3 {
+  color: var(--color-red);
+}
+
+/* Concept Card Warning */
+.concept-card.warning {
+  background: rgba(239, 68, 68, 0.05);
+  border: 1px solid var(--color-red);
+}
+
+.concept-card.warning h3 {
+  color: var(--color-red);
+}
+
+/* Corruption Diagram */
+.corruption-diagram {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  border: 1px solid var(--color-red);
+  overflow-x: auto;
+}
+
+/* Corruption Visualization */
+.corruption-visualization {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+}
+
+.corruption-visualization h4 {
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.corruption-visualization > p {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+}
+
+/* Survival Chart */
+.survival-chart {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 8px;
+}
+
+.survival-step {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  align-items: center;
+  gap: 1rem;
+}
+
+.survival-bar {
+  height: 28px;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 0.5rem;
+  min-width: 40px;
+  transition: width 0.3s ease;
+}
+
+.survival-value {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--bg-primary);
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+}
+
+.survival-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* Math Explanation */
+.math-explanation {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.math-explanation p {
+  margin: 0.5rem 0;
+}
+
+.math-explanation p:first-child {
+  margin-top: 0;
+}
+
+.math-explanation p:last-child {
+  margin-bottom: 0;
+}
+
+/* Example Calculation Steps */
+.example-calculation {
+  margin: 1rem 0;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 8px;
+}
+
+.calc-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--bg-card);
+}
+
+.calc-step:last-child {
+  border-bottom: none;
+}
+
+.calc-step .step-label {
+  width: 120px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* Example Insight */
+.example-insight {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: rgba(59, 130, 246, 0.1);
+  border-radius: 6px;
+  font-size: 0.9rem;
+  color: var(--accent);
+}
+
+/* Ensemble Visualization */
+.ensemble-viz {
+  margin-top: 1rem;
+}
+
+.ensemble-viz > p:first-child {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+}
+
+.subnetwork-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0.75rem 0;
+}
+
+.subnetwork {
+  padding: 0.25rem 0.5rem;
+  background: var(--bg-primary);
+  border-radius: 4px;
+  font-family: monospace;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* Example Scenario */
+.example-scenario {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+}
+
+.scenario-header {
+  margin-bottom: 1.5rem;
+}
+
+.scenario-header h4 {
+  margin: 0 0 0.75rem;
+  color: var(--accent);
+}
+
+.scenario-header .sentence {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* Scenario Analysis */
+.scenario-analysis {
+  display: grid;
+  gap: 1rem;
+}
+
+.analysis-good,
+.analysis-bad {
+  padding: 1.25rem;
+  border-radius: 8px;
+}
+
+.analysis-good {
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid var(--color-green);
+}
+
+.analysis-good h5 {
+  margin: 0 0 0.5rem;
+  color: var(--color-green);
+}
+
+.analysis-bad {
+  background: rgba(239, 68, 68, 0.1);
+  border: 1px solid var(--color-red);
+}
+
+.analysis-bad h5 {
+  margin: 0 0 0.5rem;
+  color: var(--color-red);
+}
+
+.analysis-good p,
+.analysis-bad p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* Memory State Display */
+.memory-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  background: var(--bg-primary);
+  border-radius: 6px;
+  font-family: monospace;
+  font-size: 0.85rem;
+}
+
+.memory-label {
+  color: var(--text-secondary);
+}
+
+.memory-content {
+  font-weight: 600;
+}
+
+/* Reflection Box */
+.reflection-box {
+  margin: 2rem 0;
+  padding: 2rem;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(59, 130, 246, 0.1) 100%);
+  border: 2px solid var(--color-purple);
+  border-radius: 12px;
+}
+
+.reflection-box h3 {
+  margin: 0 0 1rem;
+  color: var(--color-purple);
+}
+
+.reflection-box > p {
+  margin: 0.75rem 0;
+}
+
+/* Hypothesis Input */
+.hypothesis-input {
+  margin: 1.5rem 0;
+}
+
+.hypothesis-input label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.hypothesis-input textarea {
+  width: 100%;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border: 2px solid var(--bg-card);
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  resize: vertical;
+  transition: border-color 0.2s;
+}
+
+.hypothesis-input textarea:focus {
+  outline: none;
+  border-color: var(--color-purple);
+}
+
+.hypothesis-input textarea::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Hypothesis Actions */
+.hypothesis-actions {
+  margin: 1rem 0;
+}
+
+.hint-button {
+  padding: 0.5rem 1rem;
+  background: var(--bg-card);
+  border: 1px solid var(--text-secondary);
+  border-radius: 6px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.hint-button:hover {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+/* Hint Box */
+.hint-box {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: var(--bg-card);
+  border-radius: 8px;
+  border-left: 3px solid var(--color-orange);
+}
+
+.hint-box h4 {
+  margin: 0 0 0.5rem;
+  color: var(--color-orange);
+}
+
+.hint-box p {
+  margin: 0;
+  color: var(--text-secondary);
+}
+
+/* Hypothesis Feedback */
+.hypothesis-feedback {
+  margin-top: 1rem;
+  padding: 1rem;
+  background: rgba(34, 197, 94, 0.1);
+  border: 1px solid var(--color-green);
+  border-radius: 8px;
+}
+
+.hypothesis-feedback p {
+  margin: 0;
+  color: var(--color-green);
+}
+
+/* Responsive for Module 3 */
+@media (max-width: 768px) {
+  .survival-step {
+    grid-template-columns: 50px 1fr;
+  }
+
+  .survival-note {
+    grid-column: 1 / -1;
+    margin-left: calc(50px + 1rem);
+  }
+
+  .calc-step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .calc-step .step-label {
+    width: auto;
+  }
+
+  .scenario-analysis {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-state {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .reflection-box {
+    padding: 1.5rem;
+  }
+}

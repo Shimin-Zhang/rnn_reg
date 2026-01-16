@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import { useProgressStore } from '../store/progress';
 import { Module1 } from './Module1';
 import { Module2 } from './Module2';
+import { Module3 } from './Module3';
 
 const moduleInfo = [
   {
@@ -78,6 +79,9 @@ export function ModulePage() {
   }
   if (moduleId === 2) {
     return <Module2 />;
+  }
+  if (moduleId === 3) {
+    return <Module3 />;
   }
 
   return (
