@@ -1004,3 +1004,255 @@ body {
     align-self: flex-start;
   }
 }
+
+/* ==========================================
+   Module 2 Specific Styles
+   ========================================== */
+
+/* Additional Technique Tags */
+.tag.constructivism {
+  background: rgba(34, 197, 94, 0.2);
+  color: var(--color-green);
+}
+
+.tag.active {
+  background: rgba(132, 204, 22, 0.2);
+  color: var(--color-lime);
+}
+
+.tag.multimodal {
+  background: rgba(239, 68, 68, 0.2);
+  color: var(--color-red);
+}
+
+.tag.feedback {
+  background: rgba(234, 179, 8, 0.2);
+  color: var(--color-yellow);
+}
+
+/* Gradient Visualization */
+.gradient-visualization {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.5rem 0;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: 8px;
+}
+
+.gradient-step {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.step-label {
+  width: 60px;
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.gradient-bar {
+  height: 24px;
+  border-radius: 4px;
+  transition: width 0.3s ease;
+}
+
+.gradient-value {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+
+/* LSTM Diagram */
+.lstm-diagram {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: var(--bg-primary);
+  border-radius: 12px;
+  overflow-x: auto;
+}
+
+.architecture-diagram {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+  white-space: pre;
+}
+
+/* Components Grid */
+.components-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0;
+}
+
+.component-card {
+  padding: 1.25rem;
+  border-radius: 12px;
+  background: var(--bg-card);
+  border: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.component-card:hover {
+  border-color: var(--text-secondary);
+}
+
+.component-card.forget {
+  border-left: 4px solid var(--color-red);
+}
+
+.component-card.input {
+  border-left: 4px solid var(--color-green);
+}
+
+.component-card.candidate {
+  border-left: 4px solid var(--color-purple);
+}
+
+.component-card.output {
+  border-left: 4px solid var(--color-cyan);
+}
+
+.component-card h4 {
+  margin: 0 0 0.5rem;
+  font-size: 1rem;
+}
+
+.component-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+/* Equation Sections */
+.equation-section {
+  margin: 2.5rem 0;
+  padding: 1.5rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+}
+
+.equation-section h3 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+  font-size: 1.25rem;
+}
+
+.equation-section > p {
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+}
+
+/* Examples Box */
+.examples-box {
+  margin-top: 1.5rem;
+  padding: 1.25rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+  border-left: 3px solid var(--accent);
+}
+
+.examples-box h4 {
+  margin: 0 0 1rem;
+  color: var(--accent);
+  font-size: 1rem;
+}
+
+.example {
+  margin-bottom: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bg-card);
+}
+
+.example:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.example strong {
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.25rem;
+}
+
+.example p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.example ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.example li {
+  margin-bottom: 0.25rem;
+}
+
+/* Review Questions */
+.review-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.question {
+  padding: 1rem;
+  background: var(--bg-secondary);
+  border-radius: 8px;
+}
+
+.question strong {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.question .hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  font-style: italic;
+}
+
+/* Responsive for Module 2 */
+@media (max-width: 768px) {
+  .gradient-step {
+    flex-wrap: wrap;
+  }
+
+  .gradient-value {
+    flex-basis: 100%;
+    margin-left: calc(60px + 1rem);
+  }
+
+  .lstm-diagram {
+    padding: 1rem;
+  }
+
+  .architecture-diagram {
+    font-size: 0.65rem;
+  }
+
+  .equation-section {
+    padding: 1rem;
+  }
+
+  .components-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -50,15 +50,16 @@ export function Math({ children, display = false, className = '', copyable = fal
         strict: false,
         macros: {
           // Custom macros for common notation
-          '\\blue': '\\textcolor{#3b82f6}{#1}',
-          '\\green': '\\textcolor{#22c55e}{#1}',
-          '\\orange': '\\textcolor{#f97316}{#1}',
-          '\\purple': '\\textcolor{#a855f7}{#1}',
-          '\\red': '\\textcolor{#ef4444}{#1}',
-          '\\cyan': '\\textcolor{#06b6d4}{#1}',
-          '\\mgt': '\\textcolor{#ec4899}{#1}', // magenta
-          '\\lime': '\\textcolor{#84cc16}{#1}',
-          '\\gray': '\\textcolor{#6b7280}{#1}',
+          // Note: ## escapes the # so it's not interpreted as a macro argument
+          '\\blue': '\\textcolor{##3b82f6}{#1}',
+          '\\green': '\\textcolor{##22c55e}{#1}',
+          '\\orange': '\\textcolor{##f97316}{#1}',
+          '\\purple': '\\textcolor{##a855f7}{#1}',
+          '\\red': '\\textcolor{##ef4444}{#1}',
+          '\\cyan': '\\textcolor{##06b6d4}{#1}',
+          '\\mgt': '\\textcolor{##ec4899}{#1}', // magenta
+          '\\lime': '\\textcolor{##84cc16}{#1}',
+          '\\gray': '\\textcolor{##6b7280}{#1}',
           // Common symbols
           '\\hadamard': '\\odot',
         },

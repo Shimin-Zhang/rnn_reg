@@ -2,6 +2,7 @@ import { useParams, Link } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useProgressStore } from '../store/progress';
 import { Module1 } from './Module1';
+import { Module2 } from './Module2';
 
 const moduleInfo = [
   {
@@ -74,6 +75,9 @@ export function ModulePage() {
   // Render specific module content if available
   if (moduleId === 1) {
     return <Module1 />;
+  }
+  if (moduleId === 2) {
+    return <Module2 />;
   }
 
   return (
