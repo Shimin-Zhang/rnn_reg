@@ -4,6 +4,7 @@ import { useProgressStore } from '../store/progress';
 import { Module1 } from './Module1';
 import { Module2 } from './Module2';
 import { Module3 } from './Module3';
+import { Module4 } from './Module4';
 
 const moduleInfo = [
   {
@@ -82,6 +83,9 @@ export function ModulePage() {
   }
   if (moduleId === 3) {
     return <Module3 />;
+  }
+  if (moduleId === 4) {
+    return <Module4 />;
   }
 
   return (
